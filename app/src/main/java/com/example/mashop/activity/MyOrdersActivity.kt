@@ -30,7 +30,7 @@ class MyOrdersActivity : AppCompatActivity() {
 
     private fun setupOrdersRecyclerView() {
         // **المنطق الأساسي:** جلب طلبات المستخدم الحالي فقط
-        val userOrders = OrderManager.getMyOrders()
+        val userOrders = OrderManager.getMyOrders(this)
 
         // تهيئة الـ RecyclerView
         binding.rvOrders.layoutManager = LinearLayoutManager(this)

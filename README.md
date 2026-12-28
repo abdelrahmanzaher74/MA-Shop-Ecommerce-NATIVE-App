@@ -27,7 +27,7 @@ Native Android shopping app for footwear and sportswear, built with Kotlin and F
 
 ## Current limitations
 
-- Orders are kept in memory, so they are lost when the app closes.
+- Orders are saved on the device only. They do not sync to a server.
 - Card payment is shown at checkout but does not work yet.
 
 ## Run it

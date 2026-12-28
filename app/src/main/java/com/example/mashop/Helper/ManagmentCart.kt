@@ -43,6 +43,10 @@ class ManagmentCart(val context: Context) {
         listener.onChanged()
     }
 
+    fun clearCart() {
+        tinyDB.putListObject("CartList", arrayListOf())
+    }
+
     fun getTotalFee(): Double {
         val listFood = getListCart()
         var fee = 0.0

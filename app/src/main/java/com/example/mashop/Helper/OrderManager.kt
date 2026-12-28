@@ -1,64 +1,63 @@
 package com.example.mashop.Helper
 
+import android.content.Context
 import com.example.mashop.Model.ItemsModel
 import com.example.mashop.Model.Order
+import com.google.firebase.auth.FirebaseAuth
+import com.google.gson.Gson
 import java.text.SimpleDateFormat
-import java.util.*
+import java.util.Date
+import java.util.Locale
 
+/** يحفظ الطلبات على الجهاز، وكل مستخدم له قائمة طلبات منفصلة. */
 object OrderManager {
 
-    // **1. تخزين الطلبات:** قائمة ثابتة تخزن جميع الطلبات (محاكاة لقاعدة البيانات)
-    private val allOrders = mutableListOf<Order>()
+    private const val PREFS_NAME = "orders"
+    private val gson = Gson()
 
-    // **2. معرف المستخدم الحالي:** (يجب استبداله بمنطق تسجيل الدخول الفعلي)
-    // هذا يضمن أن يتم ربط الطلب بالمستخدم الصحيح.
-    fun getCurrentUserId(): String {
-        // TODO: مستقبلاً، استبدل هذا لجلب معرف المستخدم الحقيقي المسجل دخوله
-        // مؤقتاً: نستخدم معرف ثابت للاختبار
-        return "user_123"
-    }
+    private fun getCurrentUserId(): String =
+        FirebaseAuth.getInstance().currentUser?.uid ?: "guest"
 
-    /**
-     * وظيفة إنشاء طلب جديد (تُستدعى من CheckoutActivity)
-     */
     fun createNewOrder(
+        context: Context,
         items: List<ItemsModel>,
         total: Double,
         address: String,
         payment: String
-    ): Order{
-        val currentUserId = getCurrentUserId()
-        val newOrderId = System.currentTimeMillis().toString() // ID فريد للطلب
-
-        val dateFormat = SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
-        val dateString = dateFormat.format(Date())
-
+    ): Order {
+        val userId = getCurrentUserId()
         val newOrder = Order(
-            id = newOrderId,
-            userId = currentUserId,
-            date = dateString,
+            id = System.currentTimeMillis().toString(),
+            userId = userId,
+            date = SimpleDateFormat("dd MMM yyyy", Locale.getDefault()).format(Date()),
             total = total,
-            status = "Processing", // الحالة الأولية للطلب
+            status = "Processing",
             items = items,
             shippingAddress = address,
             paymentMethod = payment
         )
 
-        allOrders.add(newOrder)
+        val orders = loadOrders(context, userId) + newOrder
+        prefs(context).edit().putString(userId, toJson(orders)).apply()
         return newOrder
     }
 
-    /**
-     * وظيفة جلب طلبات المستخدم الحالي فقط (تُستدعى من MyOrdersActivity)
-     */
-    fun getMyOrders(): List<Order> {
-        val currentUserId = getCurrentUserId()
-        // تصفية القائمة لعرض الطلبات التي تطابق معرف المستخدم الحالي فقط
-        return allOrders
-            .filter { it.userId == currentUserId }
-            .sortedByDescending { it.id } // عرض الأحدث أولاً
-    }
-    fun getOrderById(orderId: String): Order? {
-        return allOrders.find { it.id == orderId }
-    }
+    /** طلبات المستخدم الحالي، الأحدث أولاً */
+    fun getMyOrders(context: Context): List<Order> =
+        loadOrders(context, getCurrentUserId()).sortedByDescending { it.id }
+
+    fun getOrderById(context: Context, orderId: String): Order? =
+        loadOrders(context, getCurrentUserId()).find { it.id == orderId }
+
+    internal fun toJson(orders: List<Order>): String = gson.toJson(orders)
+
+    internal fun fromJson(json: String?): List<Order> =
+        if (json.isNullOrEmpty()) emptyList()
+        else gson.fromJson(json, Array<Order>::class.java).toList()
+
+    private fun loadOrders(context: Context, userId: String): List<Order> =
+        fromJson(prefs(context).getString(userId, null))
+
+    private fun prefs(context: Context) =
+        context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 }

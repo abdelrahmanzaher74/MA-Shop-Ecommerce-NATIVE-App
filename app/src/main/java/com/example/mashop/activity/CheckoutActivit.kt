@@ -60,6 +60,7 @@ class CheckoutActivity : AppCompatActivity() {
         // 1. إنشاء الطلب محلياً
         val items = managmentCart.getListCart()
         val newOrder = OrderManager.createNewOrder(
+            context = this,
             items = items,
             total = finalTotal,
             address = address,
@@ -67,6 +68,7 @@ class CheckoutActivity : AppCompatActivity() {
         )
 
         // 2. مسح السلة بعد النجاح
+        managmentCart.clearCart()
 
         // 3. الانتقال إلى صفحة النجاح (OrderSuccessActivity)
         val intent = Intent(this, OrderSuccessActivity::class.java).apply {

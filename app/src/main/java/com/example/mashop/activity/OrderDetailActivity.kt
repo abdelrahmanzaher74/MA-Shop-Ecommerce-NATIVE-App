@@ -31,7 +31,7 @@ class OrderDetailActivity : AppCompatActivity() {
 
         if (orderId != null) {
             // 2. البحث عن الطلب في OrderManager
-            order = OrderManager.getOrderById(orderId)
+            order = OrderManager.getOrderById(this, orderId)
 
             if (order != null) {
                 displayOrderDetails(order!!)

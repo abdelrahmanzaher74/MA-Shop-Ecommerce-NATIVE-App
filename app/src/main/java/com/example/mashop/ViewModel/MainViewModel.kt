@@ -23,8 +23,9 @@ class MainViewModel():ViewModel() {
     private var brandsListener: ValueEventListener? = null
     private var popularListener: ValueEventListener? = null
     fun loadBanners(){
+        if (bannersListener != null) return
         val Ref = firebaseDatabase.getReference("Banner")
-        Ref.addValueEventListener(object : ValueEventListener{
+        bannersListener = Ref.addValueEventListener(object : ValueEventListener{
             override fun onDataChange(snapshot: DataSnapshot) {
                val lists = mutableListOf<SliderModel>()
                 for (childSnapshot in snapshot.children){
@@ -40,8 +41,9 @@ class MainViewModel():ViewModel() {
         })
     }
     fun loadBrands(){
+        if (brandsListener != null) return
         val Ref = firebaseDatabase.getReference("Category")
-        Ref.addValueEventListener(object : ValueEventListener{
+        brandsListener = Ref.addValueEventListener(object : ValueEventListener{
             override fun onDataChange(snapshot: DataSnapshot) {
                 val lists = mutableListOf<BrandModel>()
                 for (childSnapshot in snapshot.children){
@@ -58,8 +60,9 @@ class MainViewModel():ViewModel() {
         })
     }
     fun loadPopular(){
+        if (popularListener != null) return
         val Ref = firebaseDatabase.getReference("Items")
-        Ref.addValueEventListener(object : ValueEventListener{
+        popularListener = Ref.addValueEventListener(object : ValueEventListener{
             override fun onDataChange(snapshot: DataSnapshot) {
                 val lists = mutableListOf<ItemsModel>()
                 for (childSnapshot in snapshot.children){
@@ -80,9 +83,9 @@ class MainViewModel():ViewModel() {
         super.onCleared()
 
         // 1. إزالة المستمعين من Firebase Realtime Database
-        firebaseDatabase.getReference("Banner").removeEventListener(bannersListener!!)
-        firebaseDatabase.getReference("Category").removeEventListener(brandsListener!!)
-        firebaseDatabase.getReference("Items").removeEventListener(popularListener!!)
+        bannersListener?.let { firebaseDatabase.getReference("Banner").removeEventListener(it) }
+        brandsListener?.let { firebaseDatabase.getReference("Category").removeEventListener(it) }
+        popularListener?.let { firebaseDatabase.getReference("Items").removeEventListener(it) }
 
         // 2. تعيين المتغيرات إلى null (اختياري لكن مفضل)
         bannersListener = null
