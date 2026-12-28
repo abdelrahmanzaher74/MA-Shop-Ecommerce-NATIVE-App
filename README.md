@@ -1,95 +1,49 @@
-# 👟 M&A Shop E-commerce Application
+# M&A Shop
 
-## Project Overview
+Native Android shopping app for footwear and sportswear, built with Kotlin and Firebase as an academic project at Modern Academy for Engineering.
 
-M&A Shop is a modern, native Android e-commerce application specializing in athletic footwear and sportswear. It is designed to provide users with a secure, intuitive, and efficient mobile shopping experience, powered by a robust backend and modern Android development practices.
+## Features
 
-This project was developed for academic submission at [**Insert University/College Name Here**].
+- Sign up and log in with email, including email verification and password reset
+- Home screen with banners, brands and popular products
+- Product search by name
+- Product details with images, colors and sizes
+- Cart with quantities, tax and delivery cost
+- Checkout with a shipping address and cash on delivery
+- Order confirmation, order list and order details
+- User profile
 
----
+## Built with
 
-## ✨ Key Features
+| Area | Tools |
+|---|---|
+| Language | Kotlin |
+| UI | XML layouts, View Binding, Material Components, Lottie |
+| Architecture | ViewModel and LiveData for the home and search screens |
+| Sign-in | Firebase Authentication |
+| User data | Cloud Firestore |
+| Product catalog | Firebase Realtime Database |
+| Images | Glide |
 
-* **Intuitive UI/UX:** A clean, minimal design focused on effortless product discovery and quick navigation.
-* **Secure Authentication:** User management (Sign-up/Login) implemented using Firebase Authentication.
-* **Comprehensive Product Pages:** High-resolution imagery, detailed descriptions, and clear size selection options.
-* **Efficient Checkout:** Streamlined, multi-step checkout process with support for Cash on Delivery (COD).
-* **Order Management:** Dedicated user profile to track and review order history and shipping addresses.
+## Current limitations
 
----
+- Orders are kept in memory, so they are lost when the app closes.
+- Card payment is shown at checkout but does not work yet.
 
-## 🛠️ Technology Stack
+## Run it
 
-This application is built using a modern and scalable technology stack:
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/abdelrahmanzaher74/MA-Shop-Ecommerce-NATIVE-App.git
+   ```
+2. Open the folder in Android Studio.
+3. To use your own Firebase project, replace `app/google-services.json`, enable email sign-in, and add `Banner`, `Category` and `Items` to the Realtime Database.
+4. Run the app on a device or emulator with Android 7.0 (API 24) or later.
 
-### Frontend
-| Technology | Description |
-| :--- | :--- |
-| **Language** | **Kotlin** (100% Native development for performance and stability). |
-| **Architecture** | **MVVM** (Model-View-ViewModel) pattern for clean separation of concerns, testability, and scalability. |
-| **UI** | **XML** (for flexible and responsive layout design). |
+## Team
 
-### Backend & Infrastructure
-| Service | Purpose |
-| :--- | :--- |
-| **BaaS** | **Google Firebase** (Backend as a Service). |
-| **Database** | **Firestore** (NoSQL) for flexible, real-time data storage of products, orders, and user carts. |
-| **Authentication** | **Firebase Authentication** for secure user registration and login. |
-| **Storage** | **Firebase Storage** for hosting high-resolution product media and images. |
-
----
-
-## ⚙️ Database Schema (ERD)
-
-The relational database structure is designed for integrity and efficient E-commerce operations. The schema includes tables for:
-
-* `CUSTOMER`
-* `ADDRESS`
-* `PRODUCT`
-* `ORDER`
-* `ORDER_ITEM`
-* `FAVORITES` (Handles the Many-to-Many relationship between Customers and Products).
-
----
-
-## 🚀 Future Roadmap & Scaling
-
-The project is planned for continued evolution focusing on efficiency and cross-platform expansion:
-
-1.  **Cross-Platform Evolution:** Adopting **Kotlin Multiplatform (KMP)** to share core logic between Android and a future iOS application.
-2.  **Modern UI:** Migration of the UI to **Jetpack Compose** for accelerated, declarative UI development.
-3.  **Administrative Control:** Development of a dedicated web-based **Admin Panel** for simplified product and order management.
-4.  **Payment Gateway Integration:** Implementing services like Stripe/PayPal to enable secure credit/debit card transactions.
-
----
-
-## 🧑‍💻 Get Started (Cloning the Project)
-
-To run this project locally, you need Android Studio installed.
-
-1.  **Clone the Repository:**
-    ```bash
-    git clone [Paste Your GitHub Repo URL Here]
-    ```
-2.  **Open in Android Studio:** Open the cloned directory as a new Android Studio project.
-3.  **Firebase Setup:** **Crucially**, you must link your own Firebase project and include the **`google-services.json`** file in the `app/` directory to enable database and authentication features.
-4.  **Build and Run:** Select a physical device or emulator and click the 'Run' button.
-
----
-## 👥 Team & Contributions
-
-| Role | Contributor | Contribution Summary |
-| :--- | :--- | :--- |
-| **Design (UI/UX)** | **[Shahd Ahmed]** | Led the initial design concept, wireframing, and primary UI structure. |
-| **Design (UI/UX)** | **[Yara Emaad]** | Supported design refinement and developed specific screen mockups. |
-| **Lead Developer & Architect** | **[Abdelrahman Zaher]** | Full implementation of the codebase (Kotlin, MVVM), Firebase integration, Database Schema (ERD) development, and project deployment. |
-
----
-
-## ✉️ Contact Information
-
-Lead Developer: **[Abdelrahman Zaher]**
-
-[www.linkedin.com/in/abdelrahmanzaher1]
-
-[abdelrahmanzaher143@gmail.com]
+| Name | Role |
+|---|---|
+| [Abdelrahman Zaher](https://github.com/abdelrahmanzaher74) | Lead developer: Kotlin code, Firebase integration and database design |
+| Shahd Ahmed | UI/UX design: concept, wireframes and main UI structure |
+| Yara Emad | UI/UX design: refinement and screen mockups |
