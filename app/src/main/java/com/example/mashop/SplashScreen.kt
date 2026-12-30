@@ -22,7 +22,8 @@ class SplashScreen : AppCompatActivity() {
             return
         }
         val binding = ActivitySplashBinding.inflate(layoutInflater)
-        val light = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+        // The dark color is only used on old versions, where the bar icons are always white
+        val light = SystemBarStyle.light(Color.TRANSPARENT, Color.argb(0x80, 0x1b, 0x1b, 0x1b))
         enableEdgeToEdge(light, light)
         setContentView(binding.root)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->

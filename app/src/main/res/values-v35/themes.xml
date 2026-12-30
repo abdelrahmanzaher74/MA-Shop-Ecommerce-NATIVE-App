@@ -1,0 +1,6 @@
+<resources>
+    <!-- Android 15 shows the screen behind the status bar, so its icons need to be dark. -->
+    <style name="Theme.MAShop" parent="Base.Theme.MAShop">
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>
