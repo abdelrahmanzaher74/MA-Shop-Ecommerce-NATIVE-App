@@ -12,10 +12,12 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.CompositePageTransformer
 import androidx.viewpager2.widget.MarginPageTransformer
+import com.example.mashop.Helper.keepClearOfSystemBars
 import com.example.mashop.Adapter.BrandAdapter
 import com.example.mashop.Adapter.PopularAdapter
 import com.example.mashop.Adapter.SliderAdapter
 import com.example.mashop.Model.SliderModel
+import com.example.mashop.R
 import com.example.mashop.ViewModel.MainViewModel
 import com.example.mashop.databinding.ActivityMainBinding
 import com.google.firebase.auth.FirebaseAuth
@@ -28,6 +30,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.keepClearOfSystemBars()
 
         initBanner()
         initBrand()
@@ -84,9 +87,8 @@ class MainActivity : AppCompatActivity() {
                     Log.e("Firebase", "فشل قراءة بيانات المستخدم: $exception")
                 }
         } else {
-            // إذا لم يكن هناك مستخدم مسجل الدخول، قم بتوجيهه إلى صفحة تسجيل الدخول
-            // startActivity(Intent(this, LoginActivity::class.java))
-            // finish()
+            // زائر بدون حساب
+            binding.userName.setText(R.string.guest)
         }
     }
 
@@ -128,7 +130,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
     private fun initBrand() {
-        binding.progressBarBanner.visibility = View.VISIBLE
+        binding.progressBarBrand.visibility = View.VISIBLE
         viewModel.brands.observe(this, Observer{
             binding.viewBrand.layoutManager = LinearLayoutManager(this@MainActivity,LinearLayoutManager.HORIZONTAL, false)
             binding.viewBrand.adapter = BrandAdapter(it)

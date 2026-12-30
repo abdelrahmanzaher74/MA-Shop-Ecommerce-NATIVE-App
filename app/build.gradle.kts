@@ -27,6 +27,8 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
+            // Demo builds are signed with the debug key, so the APK can be installed directly
+            signingConfig = signingConfigs.getByName("debug")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -65,7 +67,6 @@ dependencies {
     // UI Libraries
     implementation("com.google.android.material:material:1.12.0")
     implementation("com.airbnb.android:lottie:6.0.0")
-    implementation("com.tbuonomo:dotsindicator:4.3")
     implementation("com.github.bumptech.glide:glide:4.16.0")
     implementation ("com.google.code.gson:gson:2.10.1")
     implementation ("com.tbuonomo:dotsindicator:5.1.0")

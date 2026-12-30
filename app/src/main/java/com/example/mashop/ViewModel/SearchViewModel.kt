@@ -52,21 +52,13 @@ class SearchViewModel : ViewModel() {
 
     private fun performFirebaseSearch(query: String) {
 
-        // تجهيز الاستعلام: يتم تحويل الحرف الأول إلى حالة كبيرة (UpperCase) للمطابقة الدقيقة مع Firebase
-        val capitalizedQuery = query.replaceFirstChar {
-            if (it.isLowerCase()) it.titlecase() else it.toString()
-        }
-
-        // استخدام خاصية 'title' في استعلام البحث
+        // البحث بأي جزء من الاسم، بدون فرق بين الحروف الكبيرة والصغيرة
         databaseRef
-            .orderByChild("title")
-            .startAt(capitalizedQuery)
-            .endAt(capitalizedQuery + "\uf8ff") // البحث حسب البادئة
             .addListenerForSingleValueEvent(object : ValueEventListener {
                 override fun onDataChange(snapshot: DataSnapshot) {
                     val products = snapshot.children.mapNotNull {
                         it.getValue(ItemsModel::class.java)
-                    }
+                    }.filter { it.title.contains(query, ignoreCase = true) }
                     _searchResults.postValue(products)
                     _isLoading.postValue(false)
                 }

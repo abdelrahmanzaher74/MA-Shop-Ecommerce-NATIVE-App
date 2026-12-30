@@ -4,6 +4,7 @@ package com.example.mashop.activity
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import com.example.mashop.Helper.keepClearOfSystemBars
 import com.example.mashop.databinding.ActivityOrderSuccessBinding
 
 class OrderSuccessActivity : AppCompatActivity() {
@@ -14,6 +15,7 @@ class OrderSuccessActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityOrderSuccessBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.keepClearOfSystemBars()
 
         // استقبال رقم الطلب من CheckoutActivity
         val orderId = intent.getStringExtra("ORDER_ID")

@@ -7,6 +7,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat // تم الإضافة: للاستخدام الصحيح للألوان
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.mashop.Helper.keepClearOfSystemBars
 import com.example.mashop.Adapter.OrdersAdapter
 import com.example.mashop.Helper.OrderManager
 import com.example.mashop.Model.Order
@@ -23,6 +24,7 @@ class OrderDetailActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityOrderDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.keepClearOfSystemBars()
 
         binding.backBtn.setOnClickListener { finish() }
 

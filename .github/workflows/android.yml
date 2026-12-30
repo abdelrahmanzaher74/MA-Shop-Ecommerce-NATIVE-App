@@ -1,0 +1,41 @@
+name: Build APK
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Test and build
+        run: |
+          ./gradlew testDebugUnitTest assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk ma-shop.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ma-shop-apk
+          path: ma-shop.apk
+
+      - name: Publish the APK
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" ma-shop.apk
+          --title "MA Shop ${GITHUB_REF_NAME#v}"
+          --notes "Needs Android 7.0 or later. Download ma-shop.apk, open it on the phone and allow the install. Choose Continue as guest to look around without an account. This is a demo: no real orders or payments."

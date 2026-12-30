@@ -40,7 +40,7 @@
         android:layout_marginTop="30dp"
         android:fontFamily="@font/sf_pro_display"
         android:gravity="center"
-        android:text="The Right Adress \nFor Shooping \nAny Time"
+        android:text="The Right Address\nFor Shopping\nAny Time"
         android:textSize="40sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"

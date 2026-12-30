@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.mashop.Helper.keepClearOfSystemBars
 import com.example.mashop.Helper.ManagmentCart
 import com.example.mashop.Helper.OrderManager // تأكد من استيراد OrderManager
 import com.example.mashop.databinding.ActivityCheckoutBinding
@@ -18,6 +19,7 @@ class CheckoutActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityCheckoutBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.keepClearOfSystemBars()
 
         managmentCart = ManagmentCart(this)
 

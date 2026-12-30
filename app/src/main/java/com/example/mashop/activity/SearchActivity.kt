@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
+import com.example.mashop.Helper.keepClearOfSystemBars
 import com.example.mashop.Adapter.PopularAdapter
 import com.example.mashop.ViewModel.SearchViewModel
 import com.example.mashop.databinding.ActivitySearchBinding
@@ -21,6 +22,7 @@ class SearchActivity : AppCompatActivity() {
         // تهيئة View Binding
         binding = ActivitySearchBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.keepClearOfSystemBars()
 
         // 1. تهيئة الـ ViewModel
         viewModel = ViewModelProvider(this).get(SearchViewModel::class.java)

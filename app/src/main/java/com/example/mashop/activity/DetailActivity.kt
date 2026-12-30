@@ -1,13 +1,13 @@
 package com.example.mashop.activity
 
 import android.content.Intent
-import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.View
-import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.IntentCompat
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.mashop.Helper.keepClearOfSystemBars
 import com.example.mashop.Adapter.ColorAdapter
 import com.example.mashop.Adapter.SizeAdapter
 import com.example.mashop.Adapter.SliderAdapter
@@ -22,12 +22,20 @@ class DetailActivity : AppCompatActivity() {
     private var numberOder = 1
     private lateinit var managementCart: ManagmentCart
 
-    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.keepClearOfSystemBars()
         managementCart = ManagmentCart(this)
+
+        // IntentCompat works on every Android version the app supports
+        val sentItem = IntentCompat.getParcelableExtra(intent, "object", ItemsModel::class.java)
+        if (sentItem == null) {
+            finish()
+            return
+        }
+        item = sentItem
 
         getBundle()
         initLists()
@@ -68,12 +76,7 @@ class DetailActivity : AppCompatActivity() {
             binding.dotIndicator.visibility = View.GONE
         }
     }
-        @RequiresApi(Build.VERSION_CODES.TIRAMISU)
         private fun getBundle() {
-                item = intent.getParcelableExtra("object",ItemsModel::class.java)?: return
-//              item = intent.getParcelableExtra("object") ?: return
-
-
             binding.titleTxt.text = item.title
             binding.descriptionTxt.text = item.description
             binding.priceTxt.text = "$" + item.price

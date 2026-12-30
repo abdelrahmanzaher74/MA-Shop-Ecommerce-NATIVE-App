@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.mashop.Helper.keepClearOfSystemBars
 import com.example.mashop.Adapter.OrdersAdapter
 import com.example.mashop.Helper.OrderManager // استيراد OrderManager
 import com.example.mashop.databinding.ActivityMyOrdersBinding // استخدام View Binding
@@ -18,6 +19,7 @@ class MyOrdersActivity : AppCompatActivity() {
         // تهيئة View Binding
         binding = ActivityMyOrdersBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.keepClearOfSystemBars()
 
         setVariable()
         setupOrdersRecyclerView()
@@ -25,7 +27,10 @@ class MyOrdersActivity : AppCompatActivity() {
 
     private fun setVariable() {
         // زر الرجوع
-        binding.backBtn.setOnClickListener { startActivity(Intent(this, MainActivity::class.java)) }
+        binding.backBtn.setOnClickListener {
+            if (isTaskRoot) startActivity(Intent(this, MainActivity::class.java))
+            finish()
+        }
     }
 
     private fun setupOrdersRecyclerView() {

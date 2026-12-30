@@ -1,14 +1,18 @@
 package com.example.mashop
 
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
+import android.util.Log
 import android.widget.Toast
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.mashop.databinding.ActivitySignupBinding
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.firestore.FirebaseFirestore
 
 class SignupActivity : AppCompatActivity() {
@@ -20,7 +24,8 @@ class SignupActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivitySignupBinding.inflate(layoutInflater)
-        enableEdgeToEdge()
+        val light = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+        enableEdgeToEdge(light, light)
         setContentView(binding.root)
 
 
@@ -40,6 +45,8 @@ class SignupActivity : AppCompatActivity() {
             val email = binding.emailEt.text.toString().trim()
             val pass = binding.passEt.text.toString().trim()
             val confirmPass = binding.confirmPassEt.text.toString().trim()
+
+            listOf(binding.nameLy, binding.emailLy, binding.passLy).forEach { it.error = null }
 
             //بنتاكد ان مفيش اي خانه فاضيه والباسورد شبه التاكيد بتاعه
             when {
@@ -70,34 +77,13 @@ class SignupActivity : AppCompatActivity() {
                     )
 
                     // حفظ البيانات في Firestore
-                    db.collection("users").document(uid)
-                        .set(userMap)
-                        .addOnSuccessListener {
-                            // ايميل التاكيد
-                            firebaseUser.sendEmailVerification().addOnCompleteListener { verifyTask ->
-                                if (verifyTask.isSuccessful) {
-                                    Toast.makeText(
-                                        this,
-                                        "Verification email sent to $email",
-                                        Toast.LENGTH_LONG
-                                    ).show()
-                                    startActivity(Intent(this, LoginActivity::class.java))
-                                    finish()
-                                } else {
-                                    Toast.makeText(
-                                        this,
-                                        "Failed to send verification email: ${verifyTask.exception?.message}",
-                                        Toast.LENGTH_LONG
-                                    ).show()
-                                }
+                    db.collection("users").document(uid).set(userMap)
+                        .addOnCompleteListener { saveTask ->
+                            if (!saveTask.isSuccessful) {
+                                Log.e("Signup", "Failed to save user data", saveTask.exception)
                             }
-                        }
-                        .addOnFailureListener { e ->
-                            Toast.makeText(
-                                this,
-                                "Failed to save user data: ${e.message}",
-                                Toast.LENGTH_LONG
-                            ).show()
+                            // ايميل التاكيد، حتى لو حفظ البيانات فشل
+                            sendVerificationEmail(firebaseUser)
                         }
 
                 } else {
@@ -108,5 +94,17 @@ class SignupActivity : AppCompatActivity() {
                     ).show()
                 }
             }
+    }
+
+    private fun sendVerificationEmail(user: FirebaseUser) {
+        user.sendEmailVerification().addOnCompleteListener { task ->
+            val message =
+                if (task.isSuccessful) "Verification email sent to ${user.email}"
+                else "Failed to send verification email: ${task.exception?.message}"
+            Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+            auth.signOut()
+            startActivity(Intent(this, LoginActivity::class.java))
+            finish()
+        }
     }
 }

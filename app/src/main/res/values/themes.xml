@@ -1,7 +1,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Base.Theme.MAShop" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
+    <style name="Base.Theme.MAShop" parent="Theme.Material3.Light.NoActionBar">
+        <!-- The screens are designed for light colors only. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
     </style>
 

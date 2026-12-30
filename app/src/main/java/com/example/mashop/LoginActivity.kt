@@ -1,19 +1,19 @@
 package com.example.mashop
 
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import android.widget.Toast
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.mashop.activity.MainActivity
 import com.example.mashop.databinding.ActivityLoginBinding
-import com.example.mashop.databinding.ActivityMainBinding
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.auth
-import kotlin.toString
 
 lateinit var auth: FirebaseAuth
 
@@ -21,7 +21,8 @@ class LoginActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val binding = ActivityLoginBinding.inflate(layoutInflater)
-        enableEdgeToEdge()
+        val light = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+        enableEdgeToEdge(light, light)
         setContentView(binding.root)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -35,6 +36,12 @@ class LoginActivity : AppCompatActivity() {
             finish()
         }
 
+
+        // الدخول كزائر: التسوق والطلب بدون حساب
+        binding.guestBtn.setOnClickListener {
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
+        }
 
         auth = FirebaseAuth.getInstance()
         binding.logBtn.setOnClickListener {
@@ -53,14 +60,18 @@ class LoginActivity : AppCompatActivity() {
                         startActivity(Intent(this, MainActivity::class.java))
                         finish()  //لو اليوزر عامل تاكيد للايميل والبيانات بتاعته اتبعتت فعلا هيخش علي ال category
                     } else { //لو مش عامل تاكيد هبعتله ياكد
-                        Toast.makeText(this, "Please verify your email first", Toast.LENGTH_LONG)
-                            .show()
+                        user?.sendEmailVerification()
+                        Toast.makeText(
+                            this,
+                            "Please verify your email first. We sent you a new link.",
+                            Toast.LENGTH_LONG
+                        ).show()
                         auth.signOut()
                     }
                 } else { // لو حصل اي مشكله بنبعتله رساله بالمشكله اللي حصلت
                     Toast.makeText(
                         this,
-                        "Login failed:please Check your email and password ",
+                        "Login failed. Please check your email and password.",
                         Toast.LENGTH_LONG
                     ).show()
                 }
@@ -82,7 +93,7 @@ class LoginActivity : AppCompatActivity() {
                 .addOnCompleteListener { task ->
                     if (task.isSuccessful) {
                         binding.emailLy.error = null
-                        Toast.makeText(this, "email sent!", Toast.LENGTH_SHORT)
+                        Toast.makeText(this, "Email sent!", Toast.LENGTH_SHORT)
                             .show() // optional green text
                     } else {
                         binding.emailLy.error = "Error: ${task.exception?.message}"

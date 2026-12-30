@@ -6,6 +6,7 @@ import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.mashop.Helper.keepClearOfSystemBars
 import com.example.mashop.Adapter.CartAdapter
 import com.example.mashop.Helper.ChangeNumberItemsListener
 import com.example.mashop.Helper.ManagmentCart
@@ -18,6 +19,7 @@ class CartActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityCartBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.keepClearOfSystemBars()
 
         managmentCart = ManagmentCart(this)
 
@@ -59,18 +61,21 @@ class CartActivity : AppCompatActivity() {
             CartAdapter(managmentCart.getListCart(), this, object : ChangeNumberItemsListener {
                 override fun onChanged() {
                     calculateCart()
+                    showEmptyState()
                 }
             })
-        with(binding) {
-            emptyTxt.visibility =
-                if (managmentCart.getListCart().isEmpty()) View.VISIBLE else View.GONE
-            scrollView2.visibility =
-                if (managmentCart.getListCart().isEmpty()) View.GONE else View.VISIBLE
-        }
+        showEmptyState()
     }
+
+    private fun showEmptyState() {
+        val isEmpty = managmentCart.getListCart().isEmpty()
+        binding.emptyTxt.visibility = if (isEmpty) View.VISIBLE else View.GONE
+        binding.scrollView2.visibility = if (isEmpty) View.GONE else View.VISIBLE
+    }
+
     private fun calculateCart(){
         val percentTax = 0.02
-        val delivery = 10.0
+        val delivery = if (managmentCart.getListCart().isEmpty()) 0.0 else 10.0
         tax = Math.round((managmentCart.getTotalFee() * percentTax) * 100) /100.0
         val total = Math.round((managmentCart.getTotalFee() + tax + delivery) * 100) /100.0
         val itemTotal = Math.round(managmentCart.getTotalFee() * 100) /100.0

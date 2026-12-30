@@ -10,7 +10,7 @@
 
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
-        android:layout_height="400dp"
+        android:layout_height="wrap_content"
         android:layout_marginStart="30dp"
         android:layout_marginEnd="30dp"
         app:cardCornerRadius="20dp"
@@ -21,9 +21,9 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_gravity="center"
-            android:orientation="vertical">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="16dp">
 
             <TextView
 
@@ -102,7 +102,7 @@
                 android:layout_gravity="end"
                 android:layout_marginTop="10dp"
                 android:layout_marginEnd="20dp"
-                android:text="Forget Password?"
+                android:text="Forgot Password?"
                 android:textColor="#2C416D"
                 android:textStyle="bold" />
 
@@ -123,8 +123,17 @@
                 android:textStyle="bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Don't have account yet? sign up!"
+                android:text="Don\'t have an account? Sign up"
                 android:layout_marginTop="20dp"/>
+
+            <Button
+                android:id="@+id/guest_btn"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="4dp"
+                android:text="@string/continue_as_guest" />
         </LinearLayout>
 
     </androidx.cardview.widget.CardView>
